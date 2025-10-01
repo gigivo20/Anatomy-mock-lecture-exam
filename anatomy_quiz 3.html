@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Anatomy Lecture Exam 1 — Self-Grading Quiz</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; line-height:1.45; color:#111; }
+    h1 { text-align:center; margin-bottom:0.2rem; }
+    p.lead { text-align:center; color:#555; margin-top:0; }
+    .question { margin: 1rem 0; padding: 0.9rem; border-radius: 8px; background: #fbfbff; border:1px solid #eee; }
+    .opts { margin-top: 0.5rem; }
+    label { display:block; margin: 0.25rem 0; cursor: pointer; }
+    button { background:#0b63d6; color:white; border:none; padding:0.6rem 1rem; border-radius:6px; font-size:1rem; cursor:pointer; }
+    #result { margin-top:1rem; padding:0.9rem; border-radius:8px; display:none; background:#f3f4f6; }
+    .correct { color: green; font-weight: 700; }
+    .incorrect { color: red; font-weight: 700; }
+    .answer-key { margin-top:1rem; font-size:0.95rem; display:none; }
+    .small { font-size:0.9rem; color:#555; }
+    .score-badge { display:inline-block; padding:0.4rem 0.6rem; border-radius:6px; background:#e6f4ea; color:#1b6b2b; font-weight:700; }
+    .controls { display:flex; gap:0.6rem; margin-top:1rem; flex-wrap:wrap; }
+    .highlight-correct { background: #e6fff0; }
+    .highlight-incorrect { background: #fff0f0; }
+    footer { margin-top:2rem; color:#666; font-size:0.9rem; text-align:center; }
+    @media (max-width:560px){ body{padding:0 0.6rem;} }
+  </style>
+</head>
+<body>
+  <h1>Anatomy Lecture Exam 1 — Self-Grading Quiz</h1>
+  <p class="lead small">Chapters 1, 3–8 — 37 multiple-choice questions. Pick one answer per question and click <strong>Submit</strong>. This file runs fully in your browser (no internet required).</p>
+
+  <form id="quiz">
+  </form>
+
+  <div class="controls">
+    <button id="submitBtn" type="button">Submit</button>
+    <button id="showKeyBtn" type="button">Show/Hide Answer Key</button>
+    <button id="resetBtn" type="button">Reset</button>
+  </div>
+
+  <div id="result"></div>
+
+  <div id="answerKey" class="answer-key"></div>
+
+  <footer>Created for study practice — open this file in any modern browser.</footer>
+
+<script>
+const questions = [
+{q:"1. Histology is defined as:", opts:["a) The study of tissues under the microscope","b) The study of bones and cartilage","c) The study of gross anatomy visible without a microscope","d) The study of imaging anatomy"], ans:"a"},
+{q:"2. Cytology is the study of:", opts:["a) Organs and systems","b) Individual cells and their function","c) Skeletal development","d) Body cavities"], ans:"b"},
+{q:"3. Gross Anatomy refers to:", opts:["a) Structures visible without a microscope","b) Development of tissues","c) Microscopic cell analysis","d) Specialized lab imaging"], ans:"a"},
+{q:"4. Expiration is:", opts:["a) Breathing in air","b) The expulsion of air from the lungs","c) Oxygen exchange in alveoli","d) Collapse of the bronchi"], ans:"b"},
+{q:"5. Which of the following is not a major body cavity?", opts:["a) Thoracic cavity","b) Abdominopelvic cavity","c) Dorsal cavity","d) Ventricular cavity"], ans:"d"},
+{q:"6. Which of the following is not one of the 9 abdominopelvic regions?", opts:["a) Epigastric","b) Hypogastric","c) Lumbar","d) Costal"], ans:"d"},
+{q:"7. The correct description of anatomical position is:", opts:["a) Standing upright, palms forward, feet shoulder-width apart","b) Lying face down, arms at sides","c) Sitting upright, hands on thighs","d) Standing with palms facing thighs"], ans:"a"},
+{q:"8. The main function of stratified squamous epithelium is:", opts:["a) Absorption","b) Protection from friction and pathogens","c) Secretion","d) Conduction"], ans:"b"},
+{q:"9. Atrophy refers to:", opts:["a) Increase in number of cells","b) Increase in size of existing cells","c) Decrease in size/function of a cell or tissue","d) Differentiation of a tissue"], ans:"c"},
+{q:"10. Areolar connective tissue is found:", opts:["a) Inside bone marrow","b) Beneath the epidermis and around organs","c) Between vertebrae","d) Only in tendons"], ans:"b"},
+{q:"11. The bone-forming cell is the:", opts:["a) Osteoclast","b) Osteoblast","c) Osteocyte","d) Chondrocyte"], ans:"b"},
+{q:"12. Keratin is responsible for:", opts:["a) Structural strength in hair, nails, and skin","b) Vitamin D synthesis","c) Nerve conduction","d) Hormone regulation"], ans:"a"},
+{q:"13. Macrophages perform all of the following EXCEPT:", opts:["a) Engulf pathogens","b) Present antigens","c) Secrete cytokines","d) Produce antibodies"], ans:"d"},
+{q:"14. The three main parts of the cell are:", opts:["a) Nucleus, cytoplasm, cell membrane","b) Golgi, mitochondria, ribosomes","c) ER, lysosome, vesicle","d) Microtubules, actin, centriole"], ans:"a"},
+{q:"15. The rough ER is responsible for:", opts:["a) Lipid synthesis","b) Protein synthesis and transport","c) Detoxification","d) Energy production"], ans:"b"},
+{q:"16. The smooth ER is responsible for:", opts:["a) Protein folding","b) Lipid/steroid synthesis and detoxification","c) Ribosome assembly","d) DNA storage"], ans:"b"},
+{q:"17. The coxal joint is located at the:", opts:["a) Knee","b) Hip","c) Shoulder","d) Elbow"], ans:"b"},
+{q:"18. The parietal membrane lines:", opts:["a) The outer wall of a cavity","b) The surface of an organ","c) Blood vessels","d) Synovial joints"], ans:"a"},
+{q:"19. The embryonic germ layer that forms skin and nervous system is:", opts:["a) Endoderm","b) Mesoderm","c) Ectoderm","d) Epidermis"], ans:"c"},
+{q:"20. The innermost germ layer forming the digestive tract lining is:", opts:["a) Endoderm","b) Mesoderm","c) Ectoderm","d) Hypoderm"], ans:"a"},
+{q:"21. The correct order of mitosis phases is:", opts:["a) Prophase → Metaphase → Anaphase → Telophase","b) Metaphase → Prophase → Anaphase → Telophase","c) Telophase → Prophase → Metaphase → Anaphase","d) Anaphase → Metaphase → Prophase → Telophase"], ans:"a"},
+{q:"22. Which of the following is not a function of the integumentary system?", opts:["a) Protection","b) Vitamin D synthesis","c) Temperature regulation","d) Blood filtration"], ans:"d"},
+{q:"23. The three layers of the skin are:", opts:["a) Epidermis, dermis, hypodermis","b) Epidermis, fascia, dermis","c) Dermis, fascia, epidermis","d) Dermis, adipose, epidermis"], ans:"a"},
+{q:"24. The accessory organs of the skin include all EXCEPT:", opts:["a) Sweat glands","b) Hair follicles","c) Nails","d) Pleura"], ans:"d"},
+{q:"25. Which cells produce the pigment responsible for skin color?", opts:["a) Keratinocytes","b) Fibroblasts","c) Melanocytes","d) Langerhans cells"], ans:"c"},
+{q:"26. Albinism results from:", opts:["a) Vitamin D deficiency","b) Absence of melanin production","c) Excess blood flow to the skin","d) Keratin deficiency"], ans:"b"},
+{q:"27. Erythema refers to:", opts:["a) Yellowing of the skin","b) Redness due to dilated blood vessels","c) White patches of skin","d) Overproduction of keratin"], ans:"b"},
+{q:"28. Adduction refers to:", opts:["a) Moving a body part away from the midline","b) Moving a body part toward the midline","c) Rotating a body part","d) Turning the palm upward"], ans:"b"},
+{q:"29. The coccyx differs from the coxal bones because:", opts:["a) Coccyx is the fused hip bone","b) Coccyx is the tailbone at the end of the spine","c) Coccyx forms the acetabulum","d) Coccyx is paired"], ans:"b"},
+{q:"30. Which of the following is a cranial bone?", opts:["a) Maxilla","b) Zygomatic","c) Mandible","d) Temporal"], ans:"d"},
+{q:"31. Which of the following is a facial bone?", opts:["a) Frontal","b) Parietal","c) Occipital","d) Nasal"], ans:"d"},
+{q:"32. The axial skeleton includes:", opts:["a) Skull, vertebral column, rib cage","b) Upper and lower limbs","c) Pelvic girdle","d) Pectoral girdle"], ans:"a"},
+{q:"33. An osteon is composed of:", opts:["a) Lamellae, lacunae, canaliculi, central canal","b) Trabeculae, marrow, blood vessels","c) Osteoblasts, osteoclasts, osteocytes","d) Cartilage, matrix, fibers"], ans:"a"},
+{q:"34. Early in life, bone building exceeds bone breakdown because:", opts:["a) Osteoclasts work faster","b) Osteoblasts work faster","c) Both are equal","d) Neither are active"], ans:"b"},
+{q:"35. Osteoblasts contribute to bone healing by:", opts:["a) Breaking down bone","b) Forming new bone tissue","c) Transporting calcium","d) Producing cartilage"], ans:"b"},
+{q:"36. During bone healing, cartilage forms:", opts:["a) The hard callus","b) The soft callus bridging the fracture","c) The medullary cavity","d) The compact lamella"], ans:"b"},
+{q:"37. The parietal pleura is found lining:", opts:["a) The lungs directly","b) The thoracic cavity wall","c) The diaphragm muscle","d) The abdominal cavity"], ans:"b"}
+];
+
+const form = document.getElementById('quiz');
+const resultDiv = document.getElementById('result');
+const answerKeyDiv = document.getElementById('answerKey');
+let userAnswers = {};
+
+// Build form
+questions.forEach((item, idx) => {
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question';
+  const qNum = idx+1;
+  let inner = `<strong>${qNum}. ${item.q.replace(/^\d+\.\s*/,'')}</strong>`;
+  inner += '<div class="opts">';
+  const letters = ['a','b','c','d','e'];
+  item.opts.forEach((opt, oi) => {
+    const id = `q${qNum}_${letters[oi]}`;
+    inner += `<label for="${id}"><input type="radio" name="q${qNum}" id="${id}" value="${letters[oi]}"> ${opt}</label>`;
+  });
+  inner += '</div>';
+  qDiv.innerHTML = inner;
+  form.appendChild(qDiv);
+});
+
+// Build answer key HTML
+function buildAnswerKey(){
+  let html = '<h3>Answer Key</h3><ol>';
+  questions.forEach((it, i) => {
+    const letter = it.ans.toUpperCase();
+    const textIndex = {'a':0,'b':1,'c':2,'d':3,'e':4}[it.ans];
+    const text = it.opts[textIndex] || '';
+    html += `<li><strong>${letter}.</strong> ${text}</li>`;
+  });
+  html += '</ol>';
+  answerKeyDiv.innerHTML = html;
+}
+buildAnswerKey();
+
+// Grading function
+function gradeQuiz(){
+  const total = questions.length;
+  let correct = 0;
+  // Clear previous highlights
+  document.querySelectorAll('.question').forEach(q => { q.classList.remove('highlight-correct','highlight-incorrect'); });
+  questions.forEach((it, idx) => {
+    const qName = `q${idx+1}`;
+    const selected = document.querySelector(`input[name="${qName}"]:checked`);
+    const qDiv = document.getElementsByClassName('question')[idx];
+    if(selected){
+      const val = selected.value;
+      if(val === it.ans){
+        correct++;
+        qDiv.classList.add('highlight-correct');
+      } else {
+        qDiv.classList.add('highlight-incorrect');
+      }
+    } else {
+      // No answer selected — mark incorrect visually
+      qDiv.classList.add('highlight-incorrect');
+    }
+  });
+  const pct = Math.round((correct/total)*100);
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = `<div><span class="score-badge">${correct}/${total} correct</span> — ${pct}%</div>`;
+  // provide brief feedback
+  let feedback = '';
+  if(pct === 100) feedback = '<div class="small">Perfect score — great job!</div>';
+  else if(pct >= 85) feedback = '<div class="small">Excellent — you know most of this.</div>';
+  else if(pct >= 70) feedback = '<div class="small">Good — review the highlighted incorrect items.</div>';
+  else feedback = '<div class="small">Keep studying — review the highlighted incorrect items and the answer key.</div>';
+  resultDiv.innerHTML += feedback;
+}
+
+// Event listeners
+document.getElementById('submitBtn').addEventListener('click', gradeQuiz);
+document.getElementById('showKeyBtn').addEventListener('click', () => {
+  if(answerKeyDiv.style.display === 'block') answerKeyDiv.style.display = 'none';
+  else answerKeyDiv.style.display = 'block';
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  resultDiv.style.display = 'none';
+  document.querySelectorAll('.question').forEach(q => { q.classList.remove('highlight-correct','highlight-incorrect'); });
+  answerKeyDiv.style.display = 'none';
+});
+
+</script>
+</body>
+</html>
